@@ -100,3 +100,30 @@ Example: exam **40/100** and review **16/20** → **14.4 recovered marks**, revi
 ## Submission
 
 Commit and push the **new review repository** with the completed README, corrected Spring Boot code and API-test evidence. Submit its GitHub URL on Moodle. **Do not push any changes to the original examination repository or `exam-work` pull request.**
+
+Why must Maven package run before docker build with the Dockerfile used here?
+The COPY target/*.jar app.jar allows the dockerfile to convert JAR into an image.
+• What is the difference between an image and a running container?
+A container is an instance from image and multiple can be created with a single image
+where as an image contains the running files and applications.
+
+• What does 8082:8082 mean? Does EXPOSE 8082 alone make the application accessible from Windows?
+
+8082:8082 means 8082 on the hostmachinepunlishing to 8082 inside the container.
+EXPOSE 8082 alone  does not make the  application accessible on Windows as it only tracks 
+the port that the application wants to listen on. 
+
+• Why might a Feign request to localhost:8081 fail when Order is running in its own container?
+localhost:8081 means the Order container as local host is also another way of saying container.
+If a container is to communicate with another container, it must have a networking address or service .
+
+• Why did the Catalog Product survive after docker compose down and up -d? What would happen with an in-memory
+H2 database?
+
+Docker volume does not depend on a specific container. 
+The named volume stores the H2 database files outside the Catalog container. 
+When the container is removed and recreated, the same volume can be mounted again, 
+which allows the data to be kept. 
+
+With an in-memory H2 database, the data is potentially lost when the application 
+stops because it iss kept inside of the memory.
